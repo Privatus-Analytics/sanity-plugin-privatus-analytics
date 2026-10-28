@@ -7,3 +7,6 @@ SUBMISSION*.md
 test/studio/node_modules/
 test/studio/dist/
 test/studio/.sanity/
+
+# Demo page for the widget screenshot: npx esbuild demo/demo.tsx --bundle --jsx=automatic --outfile=demo/demo.js
+demo/demo.js

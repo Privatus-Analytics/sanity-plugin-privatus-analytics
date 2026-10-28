@@ -17,6 +17,8 @@ leaves bots out, so the numbers are honest.
 action you track) on up to 3 sites.
 [Start free at privatusanalytics.com](https://privatusanalytics.com).
 
+![The Privatus Analytics widget on a Sanity Studio dashboard](https://raw.githubusercontent.com/Privatus-Analytics/sanity-plugin-privatus-analytics/main/assets/widget.png)
+
 ## What you get
 
 * **An Analytics tool** in the Studio's top menu. It shows your full Privatus
