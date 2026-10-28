@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tgz
+coverage/
+.DS_Store
+SUBMISSION*.md
+test/studio/node_modules/
+test/studio/dist/
+test/studio/.sanity/

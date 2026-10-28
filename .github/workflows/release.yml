@@ -1,0 +1,40 @@
+name: Release
+
+# Push a tag named v<version>, for example v1.0.1. The version must match
+# package.json.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+      # Lets npm trusted publishing swap a short-lived GitHub token for a
+      # one-time npm token.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
+      - name: Check the version
+        run: |
+          actual=$(node -p "require('./package.json').version")
+          test "v$actual" = "$GITHUB_REF_NAME" || { echo "Tag is $GITHUB_REF_NAME but package.json says $actual"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck && npm test && npm run build
+      # Trusted publishing can only be set on a package that already exists.
+      # The first release was published by hand. NODE_AUTH_TOKEN is only used
+      # if an NPM_TOKEN secret is set in the "release" environment.
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

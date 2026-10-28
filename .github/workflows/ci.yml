@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.x"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  studio:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.x"
+      - run: npm ci && npm run build && npm pack
+      - name: Build a real Sanity Studio with the plugin
+        working-directory: test/studio
+        run: |
+          npm install --no-audit --no-fund --legacy-peer-deps ../../sanity-plugin-privatus-analytics-*.tgz
+          npm run build
+          grep -l "privatus-analytics-widget" dist/static/*.js

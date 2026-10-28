@@ -1,0 +1,77 @@
+{
+  "name": "sanity-plugin-privatus-analytics",
+  "version": "1.0.0",
+  "description": "See visitors, pageviews and top pages from Privatus Analytics, the cookieless website analytics, right inside Sanity Studio",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "sanity-dashboard-widget",
+    "analytics",
+    "privacy",
+    "cookieless",
+    "privatus",
+    "privatus-analytics"
+  ],
+  "homepage": "https://privatusanalytics.com",
+  "bugs": {
+    "url": "https://github.com/Privatus-Analytics/sanity-plugin-privatus-analytics/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Privatus-Analytics/sanity-plugin-privatus-analytics.git"
+  },
+  "license": "MIT",
+  "author": "Privatus Analytics <hello@privatusanalytics.com>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@sanity/ui": "^3.0.0 || ^4.0.0",
+    "react": "^18.3 || ^19",
+    "sanity": "^4.0.0 || ^5.0.0 || ^6.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@sanity/ui": "^4.4.10",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "happy-dom": "^20.14.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.20.0",
+    "styled-components": "^6.6.0",
+    "tsup": "^8.5.1",
+    "typescript": "5.9",
+    "vitest": "^4.1.12"
+  }
+}

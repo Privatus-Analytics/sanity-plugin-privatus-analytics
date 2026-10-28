@@ -1,0 +1,15 @@
+{
+  "name": "privatus-sanity-test-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sanity build --yes"
+  },
+  "dependencies": {
+    "@sanity/dashboard": "^6.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanity": "^6.0.0",
+    "styled-components": "^6.1.15"
+  }
+}
