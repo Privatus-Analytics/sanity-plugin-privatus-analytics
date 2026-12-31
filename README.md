@@ -32,7 +32,7 @@ in the Studio.
 
 ## Requirements
 
-* Sanity Studio 4, 5 or 6. The widget needs `@sanity/dashboard`.
+* Sanity Studio 6 (6.27 or later) or 7. The widget needs `@sanity/dashboard`.
 * A Privatus Analytics account with your website added as a site. There is a
   free plan.
 * The Privatus Analytics script on your website (the front end, not the
