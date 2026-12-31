@@ -6,10 +6,10 @@
     "build": "sanity build --yes"
   },
   "dependencies": {
-    "@sanity/dashboard": "^6.0.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sanity": "^6.0.0",
-    "styled-components": "^6.1.15"
+    "@sanity/dashboard": "^7.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
   }
 }
